@@ -33,12 +33,12 @@ lhosh:CattleSampleShape
         sh:message "Diagnostic test must be PCR, Culture or NPS (nanopore sequencing)." ] ;
     sh:property [
         sh:path LHO:hasSampleType ; sh:minCount 1 ; sh:maxCount 1 ;
-        sh:in ( LHO:BAL LHO:Swab LHO:Autopsy LHO:TTA ) ;
-        sh:message "Sample type must be BAL, Swab, Autopsy or TTA." ] ;
+        sh:in ( LHO:BAL LHO:Swab LHO:Autopsy LHO:TTA LHO:Missing LHO:Unknown ) ;
+        sh:message "Sample type must be one of the LHO cattle sample types: BAL, Swab, Autopsy, TTA, Missing or Unknown." ] ;
     sh:property [
         sh:path LHO:hasDate ; sh:minCount 1 ; sh:maxCount 1 ;
-        sh:pattern "#[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
-        sh:message "One date is required, written as an ISO date (YYYY-MM-DD), so that data from different labs can be combined." ] ;
+        sh:pattern "#([0-9]{4}-[0-9]{2}-[0-9]{2}|[0-9]{2}/[0-9]{2}/[0-9]{4})$" ;
+        sh:message "One date is required, written as YYYY-MM-DD or as DD/MM/YYYY (the format of the Cattle Barometer data)." ] ;
     sh:property [
         sh:path LHO:hasCountry ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
         sh:message "Sample needs exactly one country." ] .

@@ -2,7 +2,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # Synthetic example records in the same structure as the Cattle Barometer RDF.
-# Samples 1 and 2 are valid. Samples 3 to 5 contain the kinds of problems found in real lab exports.
+# Samples 1 and 2 are valid. Sample 3 gets a warning. Samples 4 and 5 contain the kinds of problems found in real lab exports.
 
 LHO:ExampleCattleSample_1 a LHO:CattleSample ;
     LHO:hasPathogen LHO:BRSV ;
@@ -23,7 +23,7 @@ LHO:ExampleCattleSample_2 a LHO:CattleSample ;
     LHO:hasCountry LHO:TheNetherlands ;
     LHO:hasBreed LHO:Veal .
 
-# date written as dd/mm/yyyy and province "nan" (breed "Unknown" is accepted)
+# province "nan" gives a warning (the date written as dd/mm/yyyy and breed "Unknown" are accepted)
 LHO:ExampleCattleSample_3 a LHO:CattleSample ;
     LHO:hasPathogen LHO:PM ;
     LHO:hasResult LHO:0 ;

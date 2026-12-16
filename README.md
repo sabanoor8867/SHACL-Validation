@@ -47,8 +47,8 @@ classDiagram
         hasPathogen : exactly 1, one of BRSV BCV PI3 MH PM HS MB
         hasResult : exactly 1, LHO:0 or LHO:1
         hasDiagnosticTest : exactly 1, PCR Culture NPS
-        hasSampleType : exactly 1, BAL Swab Autopsy TTA
-        hasDate : exactly 1, pattern YYYY-MM-DD
+        hasSampleType : exactly 1, BAL Swab Autopsy TTA Missing Unknown
+        hasDate : exactly 1, YYYY-MM-DD or DD/MM/YYYY
         hasCountry : exactly 1, IRI
     }
 ```
@@ -57,7 +57,7 @@ classDiagram
 
 | Shape                     | Target                | What it checks                                                                                                                                                 | Severity  |
 | ------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| `CattleSampleShape`     | `LHO:CattleSample`  | one of the seven BRD pathogens, one result (0/1), one diagnostic test, one sample type, one ISO date, one country                                              | Violation |
+| `CattleSampleShape`     | `LHO:CattleSample`  | one of the seven BRD pathogens, one result (0/1), one diagnostic test, one sample type, one date (YYYY-MM-DD or DD/MM/YYYY), one country                        | Violation |
 | `PigSampleShape`        | `LHO:PigSample`     | one pig pathogen, one result (0/1), one diagnostic test, at most one production stage, one ISO date, one country                                               | Violation |
 |                           |                       | sample type is one of the LHO sample type classes                                                                                                              | Warning   |
 | `PoultrySampleShape`    | `LHO:PoultrySample` | one IBV genotype from the Poultry Barometer list (or "other"), one result, one production stage, one sample type, date as YYYY-MM-DD or YYYY-Qn                | Violation |
@@ -71,49 +71,49 @@ The folder `examples/` has a few synthetic records per use case. They follow the
 the DECIDE data. `ideal_example.ttl` has one complete record per use case and passes every check.
 The other files contain problems on purpose. Real laboratory data are not included in this repository.
 
-**1. The data.** `LHO:ExampleCattleSample_3` has a date written as day/month/year:
+**1. The data.** `LHO:ExampleCattleSample_4` has no test result:
 
 ```turtle
-LHO:ExampleCattleSample_3 a LHO:CattleSample ;
-    LHO:hasPathogen LHO:PM ;
-    LHO:hasResult LHO:0 ;
-    LHO:hasDiagnosticTest LHO:NPS ;
+LHO:ExampleCattleSample_4 a LHO:CattleSample ;
+    LHO:hasPathogen LHO:BVDV ;
+    LHO:hasDiagnosticTest LHO:PCR ;
     LHO:hasSampleType LHO:BAL ;
-    LHO:hasDate <http://www.purl.org/decide/LiveStockHealthOnto/LHO#08/06/2022> ;
-    LHO:hasCountry LHO:Belgium ;
-    LHO:hasProvince LHO:nan ;
-    LHO:hasBreed LHO:Unknown .
+    LHO:hasDate LHO:2022-07-01 ;
+    LHO:hasCountry LHO:Ireland .
 ```
 
-**2. The rule.** The cattle shape asks for one date in ISO format:
+**2. The rule.** The cattle shape asks for exactly one result, 0 or 1:
 
 ```turtle
 sh:property [
-    sh:path LHO:hasDate ; sh:minCount 1 ; sh:maxCount 1 ;
-    sh:pattern "#[0-9]{4}-[0-9]{2}-[0-9]{2}$" ;
-    sh:message "One date is required, written as an ISO date (YYYY-MM-DD), so that data from different labs can be combined." ] ;
+    sh:path LHO:hasResult ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( LHO:0 LHO:1 ) ;
+    sh:message "Result must be given once, as LHO:0 (negative) or LHO:1 (positive)." ] ;
 ```
 
-**3. The result.** pySHACL reports the problem, the sample and the value:
+**3. The result.** pySHACL reports the problem and the sample:
 
 ```turtle
 [] a sh:ValidationResult ;
-    sh:focusNode LHO:ExampleCattleSample_3 ;
-    sh:resultPath LHO:hasDate ;
-    sh:value <http://www.purl.org/decide/LiveStockHealthOnto/LHO#08/06/2022> ;
+    sh:focusNode LHO:ExampleCattleSample_4 ;
+    sh:resultPath LHO:hasResult ;
     sh:resultSeverity sh:Violation ;
-    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
-    sh:resultMessage "One date is required, written as an ISO date (YYYY-MM-DD), so that data from different labs can be combined." .
+    sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+    sh:resultMessage "Result must be given once, as LHO:0 (negative) or LHO:1 (positive)." .
 ```
 
-The same sample also gets a warning, because its province is "nan". Its breed "Unknown" is accepted.
+The same sample gets a second violation, because its pathogen (BVDV) is not one of the seven BRD pathogens.
+
+**Dates and sample types of the Cattle Barometer.** The cattle shape accepts a date written as
+YYYY-MM-DD or as DD/MM/YYYY, the format of the Cattle Barometer data, and the six cattle sample
+types of the LHO (BAL, Swab, Autopsy, TTA, Missing, Unknown). `LHO:ExampleCattleSample_3` has the
+date `08/06/2022` and passes this check. It gets a warning, because its province is "nan".
 
 ### Results on the example files
 
 | File                    | Samples | Problems planted                                                                        | Violations | Warnings |
 | ----------------------- | ------- | --------------------------------------------------------------------------------------- | ---------- | -------- |
 | `ideal_example.ttl`   | 4       | none (one complete record per use case)                                                 | 0          | 0        |
-| `cattle_example.ttl`  | 5       | date format, missing result, pathogen outside the BRD list, two results, province "nan" | 4          | 1        |
+| `cattle_example.ttl`  | 5       | missing result, pathogen outside the BRD list, two results, province "nan"              | 3          | 1        |
 | `pig_example.ttl`     | 4       | missing result, sample type outside the LHO classes, two production stages              | 2          | 1        |
 | `poultry_example.ttl` | 4       | genotype "4/91" converted to "491", missing production stage, unreadable date           | 3          | 0        |
 | `salmon_example.ttl`  | 4       | missing mortality, water type "sea", two local authorities, missing date                | 4          | 0        |
