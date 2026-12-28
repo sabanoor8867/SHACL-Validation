@@ -501,6 +501,7 @@ https://bioportal.bioontology.org/ontologies/DECIDE?p=summary</rdfs:seeAlso>
     <owl:ObjectProperty rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#hasResult">
         <rdfs:subPropertyOf rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#hasSampleResult"/>
         <rdfs:domain rdf:resource="http://www.purl.org/decide#Sample"/>
+        <rdfs:range rdf:resource="http://www.purl.org/decide#SampleResult"/>
         <rdfs:label xml:lang="en">hasResult</rdfs:label>
         <rdfs:comment xml:lang="en">Links a sample to its test result, positive (1) or negative (0). This is the property used in the RDF data of the Cattle, Pig and Poultry Barometers. It is a subproperty of hasSampleResult.</rdfs:comment>
     </owl:ObjectProperty>
@@ -2094,7 +2095,8 @@ By around 3 weeks, they begin nibbling on solid feed alongside milk as they prep
         <rdf:type rdf:resource="http://www.purl.org/decide#Pathogen"/>
         <affectsSpecies rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#Pig"/>
         <rdfs:comment>An individual type pathogen</rdfs:comment>
-        <rdfs:label xml:lang="en">PRRS</rdfs:label>
+        <rdfs:label xml:lang="en">PRRSV</rdfs:label>
+        <skos:altLabel xml:lang="en">PRRS</skos:altLabel>
         <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
     </owl:NamedIndividual>
     
@@ -2226,7 +2228,8 @@ By around 3 weeks, they begin nibbling on solid feed alongside milk as they prep
         <rdf:type rdf:resource="http://opendata.inra.fr/AnimalDiseasesOnto/AG509"/>
         <affectsSpecies rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#Poultry"/>
         <rdfs:comment>an individual (entity) that represent Infectious Bronchis pathogen</rdfs:comment>
-        <rdfs:label xml:lang="en">IB</rdfs:label>
+        <rdfs:label xml:lang="en">IBV</rdfs:label>
+        <skos:altLabel xml:lang="en">IB</skos:altLabel>
         <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
     </owl:NamedIndividual>
     
@@ -3403,6 +3406,48 @@ By around 3 weeks, they begin nibbling on solid feed alongside milk as they prep
         <rdfs:comment xml:lang="en">QX genotype of infectious bronchitis virus (IBV), a respiratory pathogen of poultry.</rdfs:comment>
         <rdf:type rdf:resource="http://opendata.inra.fr/AnimalDiseasesOnto/AG509"/>
         <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.purl.org/decide/LiveStockHealthOnto/LHO#D274 -->
+
+    <owl:NamedIndividual rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#D274">
+        <rdf:type rdf:resource="http://www.purl.org/decide#Pathogen"/>
+        <rdf:type rdf:resource="http://opendata.inra.fr/AnimalDiseasesOnto/AG509"/>
+        <affectsSpecies rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#Poultry"/>
+        <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
+        <rdfs:label xml:lang="en">D274</rdfs:label>
+        <rdfs:comment xml:lang="en">D274 genotype of infectious bronchitis virus (IBV), a respiratory pathogen of poultry.</rdfs:comment>
+        <skos:altLabel xml:lang="en">IBV D274 genotype</skos:altLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.purl.org/decide/LiveStockHealthOnto/LHO#D181 -->
+
+    <owl:NamedIndividual rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#D181">
+        <rdf:type rdf:resource="http://www.purl.org/decide#Pathogen"/>
+        <rdf:type rdf:resource="http://opendata.inra.fr/AnimalDiseasesOnto/AG509"/>
+        <affectsSpecies rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#Poultry"/>
+        <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
+        <rdfs:label xml:lang="en">D181</rdfs:label>
+        <rdfs:comment xml:lang="en">D181 genotype of infectious bronchitis virus (IBV), a respiratory pathogen of poultry.</rdfs:comment>
+        <skos:altLabel xml:lang="en">IBV D181 genotype</skos:altLabel>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.purl.org/decide/LiveStockHealthOnto/LHO#D2860 -->
+
+    <owl:NamedIndividual rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#D2860">
+        <rdf:type rdf:resource="http://www.purl.org/decide#Pathogen"/>
+        <rdf:type rdf:resource="http://opendata.inra.fr/AnimalDiseasesOnto/AG509"/>
+        <affectsSpecies rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#Poultry"/>
+        <causesDisease rdf:resource="http://opendata.inra.fr/AHOL/AHOL_0005015"/>
+        <rdfs:label xml:lang="en">D2860</rdfs:label>
+        <rdfs:comment xml:lang="en">D2860 genotype of infectious bronchitis virus (IBV), a respiratory pathogen of poultry.</rdfs:comment>
+        <skos:altLabel xml:lang="en">IBV D2860 genotype</skos:altLabel>
     </owl:NamedIndividual>
     
 
