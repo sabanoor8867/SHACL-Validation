@@ -171,8 +171,14 @@ https://bioportal.bioontology.org/ontologies/DECIDE?p=summary</rdfs:seeAlso>
     <!-- http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS25 -->
 
     <owl:ObjectProperty rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS25">
-        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/NCIT_C25341"/>
-        <rdfs:domain rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS26"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NCIT_C25341"/>
+                    <rdf:Description rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS26"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS20"/>
         <rdfs:comment>Links a region to a specific time period.</rdfs:comment>
         <rdfs:label xml:lang="en">hasTimePeriod</rdfs:label>
@@ -183,8 +189,14 @@ https://bioportal.bioontology.org/ontologies/DECIDE?p=summary</rdfs:seeAlso>
     <!-- http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS29 -->
 
     <owl:ObjectProperty rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS29">
-        <rdfs:domain rdf:resource="http://www.purl.org/decide#Farm"/>
-        <rdfs:domain rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS62"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.purl.org/decide#Farm"/>
+                    <rdf:Description rdf:about="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS62"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.purl.org/decide/LiveStockHealthOnto/LHO#CS00"/>
         <rdfs:comment xml:lang="en">Links a farm to one or more houses within it.</rdfs:comment>
         <rdfs:label xml:lang="en">hasHouse</rdfs:label>
